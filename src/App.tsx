@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
-import { Settings, Volume2, Power, Layers, Zap, Speaker, Activity, Clock, Sliders, ChevronDown } from 'lucide-react';
+import { Settings, Volume2, Power, Layers, Zap, Speaker, Activity, Clock, Sliders, ChevronDown, Info, Edit2, Check, ExternalLink, Cpu, Shield } from 'lucide-react';
 
 type OutputDevice = { id: string; name: string };
 
 function App() {
-  const [activeTab, setActiveTab] = useState<'2dev' | '3dev'>(() => {
-    return (localStorage.getItem('activeTab') as '2dev' | '3dev') || '2dev';
+  const [activeTab, setActiveTab] = useState<'2dev' | '3dev' | 'about'>(() => {
+    return (localStorage.getItem('activeTab') as '2dev' | '3dev' | 'about') || '2dev';
   });
   const [masterVolume, setMasterVolume] = useState(() => parseInt(localStorage.getItem('masterVolume') || '80'));
   const [volFL, setVolFL] = useState(() => parseInt(localStorage.getItem('volFL') || '100'));
@@ -43,6 +43,26 @@ function App() {
   const [isStartingUp, setIsStartingUp] = useState(true);
   const [peaks, setPeaks] = useState<number[]>([0,0,0,0,0,0,0,0]);
   const [syncTestPlaying, setSyncTestPlaying] = useState(false);
+  const [devGithub, setDevGithub] = useState(() => localStorage.getItem('devGithub') || 'abhinav2231');
+  const [devInstagram, setDevInstagram] = useState(() => {
+    const val = localStorage.getItem('devInstagram');
+    return (val === 'abhinav_2231' || !val) ? 'ig_abhi.nav' : val;
+  });
+  const [devLinkedIn, setDevLinkedIn] = useState(() => {
+    const val = localStorage.getItem('devLinkedIn');
+    return (val === 'abhinav-puthukkudi' || !val) ? 'abhinav_2231' : val;
+  });
+
+  const [isEditingGithub, setIsEditingGithub] = useState(false);
+  const [isEditingInstagram, setIsEditingInstagram] = useState(false);
+  const [isEditingLinkedIn, setIsEditingLinkedIn] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem('devGithub', devGithub);
+    localStorage.setItem('devInstagram', devInstagram);
+    localStorage.setItem('devLinkedIn', devLinkedIn);
+  }, [devGithub, devInstagram, devLinkedIn]);
+
   const ws = useRef<WebSocket | null>(null);
   const pendingUpdates = useRef<any>(null);
   const throttleTimer = useRef<any>(null);
@@ -302,9 +322,10 @@ function App() {
      }
   };
 
-  const handleTabChange = (tab: '2dev' | '3dev') => {
+  const handleTabChange = (tab: '2dev' | '3dev' | 'about') => {
     if (tab === activeTab) return;
-    if (routingActive) {
+    // Only stop routing if switching between different device configurations
+    if (routingActive && tab !== 'about' && activeTab !== 'about') {
       if (ws.current?.readyState === WebSocket.OPEN) {
          ws.current.send(JSON.stringify({ type: 'STOP_ROUTING' }));
       }
@@ -383,9 +404,279 @@ function App() {
         >
           <Layers className="w-4 h-4" /> Three-Device Output
         </button>
+        <button
+          onClick={() => handleTabChange('about')}
+          className={`flex items-center gap-2 px-5 py-3 rounded-xl font-medium transition-all duration-300 cursor-pointer border ${
+            activeTab === 'about'
+              ? 'bg-[#00f0ff]/10 text-[#00f0ff] border-[#00f0ff]/50 shadow-[0_0_15px_rgba(0,240,255,0.25)]'
+              : 'bg-slate-900/40 text-slate-400 border-white/10 hover:text-white hover:bg-slate-800/40'
+          }`}
+        >
+          <Info className="w-4 h-4" /> About & Developer
+        </button>
       </div>
 
-      <main className={`flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 transition-opacity duration-1000 ${isStartingUp ? 'opacity-0' : 'opacity-100'}`}>
+      {activeTab === 'about' ? (
+        <main className={`flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 transition-opacity duration-1000 ${isStartingUp ? 'opacity-0' : 'opacity-100'} animate-fade-in-up`}>
+          {/* Card 1: Developer Profile */}
+          <div className="glass-panel rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                <h2 className="text-lg font-semibold text-white flex items-center gap-2">
+                  <Cpu className="w-5 h-5 text-[#00f0ff]" /> Developer Profile
+                </h2>
+                <span className="text-xs text-[#00f0ff] bg-[#00f0ff]/10 px-2 py-1 rounded border border-[#00f0ff]/20">Author</span>
+              </div>
+
+              <div className="flex flex-col items-center mb-8">
+                <div className="relative w-24 h-24 rounded-full bg-gradient-to-tr from-indigo-500 to-[#00f0ff] p-0.5 shadow-[0_0_20px_rgba(0,240,255,0.3)] mb-4">
+                  <div className="w-full h-full rounded-full bg-slate-950 flex items-center justify-center text-3xl font-bold text-white tracking-wider font-sans">
+                    A
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold text-white mb-1">Abhinav</h3>
+                <p className="text-xs text-indigo-300 uppercase tracking-widest font-semibold">Creator & Lead Architect</p>
+                <p className="text-sm text-slate-400 text-center mt-4 px-4 leading-relaxed">
+                  Audio systems developer passionate about building high-performance, real-time DSP routing applications for Windows.
+                </p>
+              </div>
+
+              <div className="space-y-4 pt-6 border-t border-white/10">
+                <h4 className="text-xs uppercase tracking-widest text-indigo-300 font-bold mb-3">Connect / Social IDs</h4>
+                
+                {/* GitHub */}
+                <div className="flex items-center justify-between p-3 rounded-xl bg-black/20 border border-white/5 group hover:border-[#00f0ff]/30 transition-all">
+                  <div className="flex items-center gap-3">
+                    <svg className="w-5 h-5 text-slate-400 group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                    <div className="flex flex-col">
+                      <span className="text-xs text-slate-500">GitHub</span>
+                      {isEditingGithub ? (
+                        <input
+                          type="text"
+                          value={devGithub}
+                          onChange={(e) => setDevGithub(e.target.value)}
+                          onKeyDown={(e) => e.key === 'Enter' && setIsEditingGithub(false)}
+                          className="bg-slate-900 border border-[#00f0ff]/50 rounded px-1.5 py-0.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-[#00f0ff]/50 w-36"
+                          autoFocus
+                        />
+                      ) : (
+                        <a 
+                          href={`https://github.com/${devGithub}`} 
+                          target="_blank" 
+                          rel="noreferrer"
+                          className="text-sm font-semibold text-slate-200 hover:text-[#00f0ff] transition-colors flex items-center gap-1"
+                        >
+                          {devGithub} <ExternalLink className="w-3 h-3 opacity-50" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setIsEditingGithub(!isEditingGithub)} 
+                    className="p-2 hover:bg-white/10 rounded-lg text-slate-400 hover:text-white transition-colors cursor-pointer"
+                  >
+                    {isEditingGithub ? <Check className="w-4 h-4 text-green-400" /> : <Edit2 className="w-4 h-4" />}
+                  </button>
+                </div>
+
+                {/* Instagram */}
+                <div className="flex items-center justify-between p-3 rounded-xl bg-black/20 border border-white/5 group hover:border-[#00f0ff]/30 transition-all">
+                  <div className="flex items-center gap-3">
+                    <svg className="w-5 h-5 text-slate-400 group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                    <div className="flex flex-col">
+                      <span className="text-xs text-slate-500">Instagram</span>
+                      {isEditingInstagram ? (
+                        <input
+                          type="text"
+                          value={devInstagram}
+                          onChange={(e) => setDevInstagram(e.target.value)}
+                          onKeyDown={(e) => e.key === 'Enter' && setIsEditingInstagram(false)}
+                          className="bg-slate-900 border border-[#00f0ff]/50 rounded px-1.5 py-0.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-[#00f0ff]/50 w-36"
+                          autoFocus
+                        />
+                      ) : (
+                        <a 
+                          href={`https://instagram.com/${devInstagram}`} 
+                          target="_blank" 
+                          rel="noreferrer"
+                          className="text-sm font-semibold text-slate-200 hover:text-[#00f0ff] transition-colors flex items-center gap-1"
+                        >
+                          @{devInstagram} <ExternalLink className="w-3 h-3 opacity-50" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setIsEditingInstagram(!isEditingInstagram)} 
+                    className="p-2 hover:bg-white/10 rounded-lg text-slate-400 hover:text-white transition-colors cursor-pointer"
+                  >
+                    {isEditingInstagram ? <Check className="w-4 h-4 text-green-400" /> : <Edit2 className="w-4 h-4" />}
+                  </button>
+                </div>
+
+                {/* LinkedIn */}
+                <div className="flex items-center justify-between p-3 rounded-xl bg-black/20 border border-white/5 group hover:border-[#00f0ff]/30 transition-all">
+                  <div className="flex items-center gap-3">
+                    <svg className="w-5 h-5 text-slate-400 group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                      <rect x="2" y="9" width="4" height="12"></rect>
+                      <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                    <div className="flex flex-col">
+                      <span className="text-xs text-slate-500">LinkedIn</span>
+                      {isEditingLinkedIn ? (
+                        <input
+                          type="text"
+                          value={devLinkedIn}
+                          onChange={(e) => setDevLinkedIn(e.target.value)}
+                          onKeyDown={(e) => e.key === 'Enter' && setIsEditingLinkedIn(false)}
+                          className="bg-slate-900 border border-[#00f0ff]/50 rounded px-1.5 py-0.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-[#00f0ff]/50 w-36"
+                          autoFocus
+                        />
+                      ) : (
+                        <a 
+                          href={`https://linkedin.com/in/${devLinkedIn}`} 
+                          target="_blank" 
+                          rel="noreferrer"
+                          className="text-sm font-semibold text-slate-200 hover:text-[#00f0ff] transition-colors flex items-center gap-1"
+                        >
+                          {devLinkedIn} <ExternalLink className="w-3 h-3 opacity-50" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setIsEditingLinkedIn(!isEditingLinkedIn)} 
+                    className="p-2 hover:bg-white/10 rounded-lg text-slate-400 hover:text-white transition-colors cursor-pointer"
+                  >
+                    {isEditingLinkedIn ? <Check className="w-4 h-4 text-green-400" /> : <Edit2 className="w-4 h-4" />}
+                  </button>
+                </div>
+
+              </div>
+            </div>
+            
+            <div className="text-xs text-slate-500 text-center pt-6 border-t border-white/5">
+              Profile details are persisted locally on your device.
+            </div>
+          </div>
+
+          {/* Card 2: Features Details */}
+          <div className="glass-panel rounded-2xl p-6 lg:col-span-2 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                <h2 className="text-lg font-semibold text-white flex items-center gap-2">
+                  <Shield className="w-5 h-5 text-[#00f0ff]" /> Engine Features & Architecture
+                </h2>
+                <span className="text-xs text-indigo-300 bg-indigo-500/10 px-2.5 py-1 rounded border border-indigo-500/20 font-semibold uppercase tracking-wider">v1.1.0</span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                {/* Feature 1 */}
+                <div className="p-4 rounded-xl bg-black/10 border border-white/5 flex flex-col gap-2">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-[#00f0ff]"></div>
+                    <h4 className="text-sm font-bold text-white">Multi-Device Audio Splitting</h4>
+                  </div>
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    Decodes 5.1 and 7.1 surround sound audio channels and routes them across completely independent physical hardware adapters (onboard ports, USB cards, AUX connections) in real time.
+                  </p>
+                </div>
+
+                {/* Feature 2 */}
+                <div className="p-4 rounded-xl bg-black/10 border border-white/5 flex flex-col gap-2">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-[#00f0ff]"></div>
+                    <h4 className="text-sm font-bold text-white">Sub-Millisecond WASAPI Loopback</h4>
+                  </div>
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    Utilizes exclusive loopback stream capture interfaces through native WASAPI audio sessions, minimizing DSP processing buffers for delay-free performance.
+                  </p>
+                </div>
+
+                {/* Feature 3 */}
+                <div className="p-4 rounded-xl bg-black/10 border border-white/5 flex flex-col gap-2">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-[#00f0ff]"></div>
+                    <h4 className="text-sm font-bold text-white">Bass Management & Active Crossover</h4>
+                  </div>
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    Applies custom active Linkwitz-Riley crossover filters. Routes low frequency bounds below the crossover point (LPF) straight into the subwoofer channel while keeping high signals on satellites (HPF).
+                  </p>
+                </div>
+
+                {/* Feature 4 */}
+                <div className="p-4 rounded-xl bg-black/10 border border-white/5 flex flex-col gap-2">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-[#00f0ff]"></div>
+                    <h4 className="text-sm font-bold text-white">Hardware Volume Sync & Mirroring</h4>
+                  </div>
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    Tracks global Windows media keystrokes and endpoint changes, instantly calculating and mirroring relative gain coefficients to each connected card directly in their WASAPI sessions.
+                  </p>
+                </div>
+
+                {/* Feature 5 */}
+                <div className="p-4 rounded-xl bg-black/10 border border-white/5 flex flex-col gap-2">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-[#00f0ff]"></div>
+                    <h4 className="text-sm font-bold text-white">Millisecond Sync Delay Alignment</h4>
+                  </div>
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    Provides individual software delay line buffers up to 100ms per audio channel. Synchronizes slower USB sound adapters and Bluetooth paths with direct low-latency analog endpoints.
+                  </p>
+                </div>
+
+                {/* Feature 6 */}
+                <div className="p-4 rounded-xl bg-black/10 border border-white/5 flex flex-col gap-2">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-[#00f0ff]"></div>
+                    <h4 className="text-sm font-bold text-white">Dynamic Stereo Upmix Modes</h4>
+                  </div>
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    Features advanced stereo matrix upmixing to extract ambient signals for rear outputs, alongside mirror mode duplication and surround channel configuration checks.
+                  </p>
+                </div>
+
+              </div>
+
+              {/* Read-only system status bar */}
+              <div className="mt-6 p-4 rounded-xl bg-slate-900/60 border border-white/10 flex flex-wrap gap-6 items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Activity className={`w-4 h-4 ${routingActive ? 'text-[#00f0ff] animate-pulse' : 'text-slate-500'}`} />
+                  <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">DSP Status:</span>
+                  <span className={`text-xs font-bold ${routingActive ? 'text-[#00f0ff]' : 'text-slate-400'}`}>
+                    {routingActive ? 'Active & Routing' : 'Engine Stopped'}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Zap className="w-4 h-4 text-indigo-400" />
+                  <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Format:</span>
+                  <span className="text-xs font-bold text-slate-200">{audioFormat}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-[#00f0ff]" />
+                  <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Active Channels:</span>
+                  <span className="text-xs font-bold text-slate-200">{numChannels} Ch</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="text-xs text-slate-500 pt-6 border-t border-white/5 flex items-center justify-between mt-6">
+              <span>EasySurround Engine &bull; Developed by Abhinav</span>
+              <span>Open Source under MIT License</span>
+            </div>
+          </div>
+        </main>
+      ) : (
+        <main className={`flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 transition-opacity duration-1000 ${isStartingUp ? 'opacity-0' : 'opacity-100'}`}>
         
         {/* Left Column: Output Selection & Master */}
         <div className="flex flex-col gap-6">
@@ -640,6 +931,7 @@ function App() {
         </div>
 
       </main>
+      )}
     </div>
   );
 }

@@ -532,6 +532,116 @@
       font-size: 0.95rem;
     }
 
+    /* Developer Section */
+    .developer {
+      padding: 6rem 0;
+      border-top: 1px solid var(--border-card);
+      position: relative;
+    }
+
+    .dev-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      padding: 3rem;
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .dev-avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+      flex-shrink: 0;
+    }
+
+    .dev-info {
+      flex-grow: 1;
+    }
+
+    .dev-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--text-primary);
+    }
+
+    .dev-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .dev-bio {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .dev-socials {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .dev-socials a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-card);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .dev-socials a:hover {
+      color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .dev-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 2.5rem 2rem;
+        gap: 2rem;
+      }
+      .dev-avatar {
+        width: 120px;
+        height: 120px;
+        font-size: 3rem;
+      }
+      .dev-socials {
+        justify-content: center;
+      }
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border-card);
@@ -582,7 +692,7 @@
       <ul class="nav-links">
         <li><a href="#features">Features</a></li>
         <li><a href="#setup">Setup Guide</a></li>
-        <li><a href="https://github.com/abhinav2231/EasySurround" target="_blank">Documentation</a></li>
+        <li><a href="#developer">Developer</a></li>
       </ul>
       <a href="https://github.com/abhinav2231/EasySurround" class="btn-github" target="_blank">
         <svg height="18" width="18" viewBox="0 0 16 16" fill="currentColor">
@@ -774,6 +884,51 @@
     </div>
   </section>
 
+  <!-- Developer Section -->
+  <section class="developer" id="developer">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Meet the Developer</h2>
+        <p class="section-subtitle">The mind behind the low-latency multi-device audio routing engine.</p>
+      </div>
+      
+      <div class="dev-card">
+        <div class="dev-avatar">A</div>
+        <div class="dev-info">
+          <h3 class="dev-name">Abhinav</h3>
+          <div class="dev-title">Creator & Lead DSP Architect</div>
+          <p class="dev-bio">
+            Audio systems developer and software engineer specializing in low-latency WASAPI stream routing kernels, Linkwitz-Riley active crossovers, and real-time synchronization architectures for Windows audio.
+          </p>
+          <div class="dev-socials">
+            <a href="https://github.com/abhinav2231" target="_blank">
+              <svg height="18" width="18" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+              </svg>
+              GitHub
+            </a>
+            <a href="https://instagram.com/ig_abhi.nav" target="_blank">
+              <svg height="18" width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              Instagram
+            </a>
+            <a href="https://linkedin.com/in/abhinav_2231" target="_blank">
+              <svg height="18" width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer>
     <div class="container">
@@ -782,6 +937,8 @@
         <li><a href="#features">Features</a></li>
         <li><a href="#setup">Setup Guide</a></li>
         <li><a href="https://github.com/abhinav2231/EasySurround" target="_blank">GitHub</a></li>
+        <li><a href="https://instagram.com/ig_abhi.nav" target="_blank">Instagram</a></li>
+        <li><a href="https://linkedin.com/in/abhinav_2231" target="_blank">LinkedIn</a></li>
       </ul>
       <p>&copy; 2026 EasySurround Engine. Open source under MIT License.</p>
     </div>

@@ -1,73 +1,48 @@
-# React + TypeScript + Vite
+# 🎧 EasySurround
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> Professional real-time multi-channel audio routing and surround sound synchronization engine for Windows.
 
-Currently, two official plugins are available:
+EasySurround is a high-performance audio engine built on top of native Windows WASAPI loopback session capture and processing kernels. It allows users to decode multi-channel audio tracks (5.1/7.1) from movies, games, or media players in real-time, and route them to multiple separate physical audio adapters (e.g. onboard ports, USB sound cards, Bluetooth lines, AUX connections) in perfect synchronization.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ⚡ Core Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Multi-Device Splitting**: Route channels (FL/FR, Center/Subwoofer, RL/RR) to completely different physical hardware cards.
+- **Sub-Millisecond WASAPI Engine**: Low-latency loopback streaming with negligible audio buffer delays.
+- **Linkwitz-Riley Active Crossover**: Redirect low-frequency bass (LPF) to the subwoofer channel while keeping high signals on satellites (HPF).
+- **Latency Delay Lines**: Adjust delay offsets (up to 100ms) on each speaker channel to compensate for slower USB or Bluetooth adapters.
+- **Hardware Volume Sync**: Automatically mirror relative gain levels to each connected audio session when Windows volume keystrokes are registered.
+- **Surround Mixer & Matrix Upmix**: Support for matrix surround upmixing for stereo streams, duplicate front outputs, and speaker position test sweeps.
+- **Real-Time Visualizer**: Interactive decibel peak levels monitor tracking the status of all active surround sound channels.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠️ Installation & Setup
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. **Install Virtual Cable**: Install a virtual audio device, such as [VB-Cable](https://vb-audio.com/Cable/), and set it as your default playback device in Windows. Configure it as a **5.1 or 7.1 Speaker** in the Windows Sound Control Panel (`mmsys.cpl`).
+2. **Assign Endpoints**: Launch EasySurround and assign physical audio devices to their corresponding output roles (Front Output, Rear Output, Center/Subwoofer).
+3. **Play Surround Audio**: Play any movie, game, or audio format containing 5.1/7.1 streams. EasySurround will decode, balance, and route signals to your hardware endpoints simultaneously.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 💻 Tech Stack
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- **Backend**: Python 3, PyAudio / PortAudio, WASAPI bindings, custom Linkwitz-Riley DSP algorithms, WebSocket API server.
+- **Frontend**: Electron shell, Vite, React (TypeScript), Tailwind CSS, Lucide icons.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 👨‍💻 Developer & Profiles
+
+Developed with passion by **Abhinav**.
+
+- **GitHub**: [@abhinav2231](https://github.com/abhinav2231)
+- **Instagram**: [@ig_abhi.nav](https://instagram.com/ig_abhi.nav)
+- **LinkedIn**: [abhinav_2231](https://linkedin.com/in/abhinav_2231)
+
+---
+
+## 📄 License
+
+Open source under the [MIT License](LICENSE.txt).
